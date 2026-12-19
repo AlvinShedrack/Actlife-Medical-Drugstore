@@ -390,6 +390,8 @@ function applyRoleAccess() {
   document.querySelectorAll(".nav-link[data-page]").forEach(link => {
     if (isDispenser() && !DISPENSER_ALLOWED_PAGES.has(link.dataset.page)) {
       link.classList.add("hidden");
+    } else if (!link.classList.contains("admin-only")) {
+      link.classList.remove("hidden");
     }
   });
 
