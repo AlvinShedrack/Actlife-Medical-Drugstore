@@ -3514,25 +3514,10 @@ function bindEvents() {
     }
   });
 
-  const mobileMenuHeader = document.querySelector(".logo-sidebar-card");
-  const sidebar = document.querySelector(".sidebar");
-  if (mobileMenuHeader && sidebar) {
-    mobileMenuHeader.addEventListener("click", () => {
-      if (window.innerWidth <= 768) {
-        sidebar.classList.toggle("mobile-menu-open");
-      }
-    });
-  }
-
   $("logoutBtn").addEventListener("click", logout);
-
   document.querySelectorAll(".nav-link").forEach(button => {
     button.addEventListener("click", () => {
       showPage(button.dataset.page);
-      const sb = document.querySelector(".sidebar");
-      if (window.innerWidth <= 768 && sb) {
-        sb.classList.remove("mobile-menu-open");
-      }
     });
   });
 
