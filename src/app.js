@@ -38,6 +38,8 @@ const pageMeta = {
   backup: ["Backup", "Export and import offline data"]
 };
 
+const DISPENSER_ALLOWED_PAGES = new Set(["sales", "suppliers", "backup"]);
+
 function $(id) {
   return document.getElementById(id);
 }
@@ -361,7 +363,7 @@ function showApp() {
   $("appShell").classList.remove("hidden");
   $("currentUserText").innerHTML = `<strong>${escapeHtml(currentUser.name)}</strong><br>${escapeHtml(currentUser.role)}`;
   applyRoleAccess();
-  showPage("dashboard");
+  showPage(isDispenser() ? "sales" : "dashboard");
   refreshAll();
 
   if (typeof startAutoSync === "function") {
@@ -385,6 +387,17 @@ function applyRoleAccess() {
     el.classList.toggle("hidden", !manager);
   });
 
+  document.querySelectorAll(".nav-link[data-page]").forEach(link => {
+    if (isDispenser() && !DISPENSER_ALLOWED_PAGES.has(link.dataset.page)) {
+      link.classList.add("hidden");
+    }
+  });
+
+  const addSupplierButton = $("addSupplierBtn");
+  if (addSupplierButton && isDispenser()) {
+    addSupplierButton.classList.remove("hidden");
+  }
+
   const saleType = $("saleType");
   if (saleType) {
     saleType.disabled = false;
@@ -400,6 +413,11 @@ function applyRoleAccess() {
 }
 
 function showPage(pageId) {
+  if (isDispenser() && !DISPENSER_ALLOWED_PAGES.has(pageId)) {
+    showToast("Dispensers can access Sales, Suppliers, and Backup only.");
+    return;
+  }
+
   if (pageId === "users" && !requireRole(["Administrator", "Director"])) {
     showToast("Only Administrator or Director can open Users.");
     return;
@@ -1382,7 +1400,7 @@ async function deleteMedicine(id) {
 
 async function renderSuppliers() {
   const suppliers = await getAll(STORE.suppliers);
-  const canEdit = requireRole(["Administrator", "Director"]);
+  const canEdit = requireRole(["Administrator", "Director", "Dispenser"]);
 
   $("suppliersTable").innerHTML = suppliers.length ? suppliers.map(s => `
     <tr>
@@ -1399,6 +1417,10 @@ async function renderSuppliers() {
 }
 
 async function openSupplierForm(id = null) {
+  if (!requireRole(["Administrator", "Director", "Dispenser"])) {
+    return showToast("Not allowed.");
+  }
+
   $("supplierForm").reset();
   $("supplierId").value = "";
 
@@ -1450,7 +1472,7 @@ async function renderDashboardMedicineSearch() {
 
 async function saveSupplier(event) {
   event.preventDefault();
-  if (!requireRole(["Administrator", "Director"])) return showToast("Not allowed.");
+  if (!requireRole(["Administrator", "Director", "Dispenser"])) return showToast("Not allowed.");
 
   const id = $("supplierId").value ? Number($("supplierId").value) : null;
   const existing = id ? await getById(STORE.suppliers, id) : null;
@@ -1478,7 +1500,7 @@ async function saveSupplier(event) {
 }
 
 async function deleteSupplier(id) {
-  if (!requireRole(["Administrator", "Director"])) return showToast("Not allowed.");
+  if (!requireRole(["Administrator", "Director", "Dispenser"])) return showToast("Not allowed.");
   const supplier = await getById(STORE.suppliers, id);
   if (!supplier) return;
   if (!confirm(`Delete supplier ${supplier.name}?`)) return;
