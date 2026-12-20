@@ -1664,7 +1664,7 @@ function renderCart() {
 function getReceiptCashierName(user) {
   if (!user) return "";
   if (user.role === "Dispenser") return "Justus";
-  if (user.role === "Administrator") return "Patience";
+  if (user.role === "Administrator") return "Justus";
   return user.name || "";
 }
 async function completeSale() {
@@ -1782,10 +1782,10 @@ async function completeSale() {
 function showReceipt(sale) {
   currentReceiptSale = sale;
   const displayCashier =
-      currentUser?.role === "Administrator" ? "Patience"
-      : currentUser?.role === "Dispenser" ? "Justus"
-      : sale.cashierName === "System Administrator" ? "Patience"
-      : sale.cashierName === "Main Dispenser" ? "Justus"
+      currentUser?.role === "Administrator" ? "Justus"
+      : currentUser?.role === "Dispenser" ? "Musawo"
+      : sale.cashierName === "System Administrator" ? "Justus"
+      : sale.cashierName === "Main Dispenser" ? "Musawo"
       : sale.cashierName;
   const subtotal = Number(sale.subtotal || sale.total || 0);
   const discount = Number(sale.discount || 0);
