@@ -8665,3 +8665,21 @@ tbody tr:hover {
   background: #dce8dd !important;
   border-color: #bed2c2 !important;
 }
+
+.logo-sidebar-card .mobile-brand-title {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  .logo-sidebar-card .mobile-brand-title {
+    display: block !important;
+    flex: 1 1 auto !important;
+    margin: 0 !important;
+    color: #e2eee3 !important;
+    font-size: clamp(11px, 4vw, 14px) !important;
+    font-weight: 800 !important;
+    line-height: 1.15 !important;
+    text-align: left !important;
+    white-space: nowrap !important;
+  }
+}
