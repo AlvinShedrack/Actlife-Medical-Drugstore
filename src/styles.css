@@ -8633,6 +8633,12 @@ tbody tr:hover {
   }
 }
 
+@media (min-width: 769px) {
+  .sidebar .mobile-user-card {
+    display: grid !important;
+  }
+}
+
 .checkout-panel span,
 .checkout-panel strong {
   color: #203b39 !important;
